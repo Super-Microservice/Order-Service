@@ -1,4 +1,7 @@
 
+using Microsoft.EntityFrameworkCore;
+using Order_Service.Configs;
+
 namespace Order_Service
 {
     public class Program
@@ -6,6 +9,11 @@ namespace Order_Service
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+            builder.Services.AddDbContext<AppDBContext>(options =>
+                options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
 
             // Add services to the container.
 
